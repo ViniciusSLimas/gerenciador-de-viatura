@@ -1,4 +1,4 @@
-#include "../include/menus.h"
+#include "../include/menu.h"
 #include <stdio.h>
 
 int menu(){
@@ -11,6 +11,7 @@ int menu(){
     printf("|   [1]  Gerenciar Viaturas              |\n");
     printf("|   [2]  Gerenciar Ocorrências           |\n");
     printf("|   [3]  Atender Ocorrências             |\n");
+    printf("|   [4]  Exportar                        |\n");
     printf("|   [0]  Sair                            |\n");            
     printf("|                                        |\n");
     printf("+----------------------------------------+\n");
@@ -34,6 +35,7 @@ int menu_viatura(){
     printf("|   [4]  Listar Viaturas por Modelo      |\n");
     printf("|   [5]  Dar Baixa em uma Viatura        |\n");
     printf("|   [6]  Consultar Viatura pelo Código   |\n");
+    printf("|   [7]  Excluir viatura                 |\n");
     printf("|   [0]  Voltar                          |\n");
     printf("|                                        |\n");
     printf("+----------------------------------------+\n");
@@ -57,6 +59,7 @@ int menu_ocorrencia(){
     printf("|   [4]  Listar Ocorrências Pendentes    |\n");
     printf("|   [5]  Consultar Ocorrência por Código |\n");
     printf("|   [6]  Consultar Ocorrência por Tipo   |\n");
+    printf("|   [7]  Excluir Ocorência               |\n");
     printf("|   [0]  Voltar                          |\n");
     printf("|                                        |\n");
     printf("+----------------------------------------+\n");
@@ -77,6 +80,26 @@ int menu_atender(){
     printf("|   [2]  Listar Atendidas por Viatura    |\n");
     printf("|   [3]  Listar Ocorrências por Tipo     |\n");
     printf("|   [4]  Listar por Intervalo de Data    |\n");
+    printf("|   [0]  Voltar                          |\n");
+    printf("|                                        |\n");
+    printf("+----------------------------------------+\n");
+    printf("Digite uma opção: ");
+    scanf("%d", &opc);
+    getchar();
+
+    return opc;
+}
+
+int menu_exportar(){
+    int opc;            
+    printf("\n");
+    printf("+----------------------------------------+\n");
+    printf("|             MENU DE EXPORTAR           |\n");
+    printf("+----------------------------------------+\n");
+    printf("|                                        |\n");
+    printf("|   [1]  Exportar Para CSV               |\n");
+    printf("|   [2]  Exportar Para HTML              |\n");
+    printf("|   [3]  Exportar para TXT               |\n");
     printf("|   [0]  Voltar                          |\n");
     printf("|                                        |\n");
     printf("+----------------------------------------+\n");

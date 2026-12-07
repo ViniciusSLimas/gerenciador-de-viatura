@@ -1,89 +1,127 @@
 #include "../include/acoes.h"
+#include "../include/tipos.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
 
-void excluir_ocorrencia_viatura_codigo(uint8_t codigo,no_ocorrencia_t *lista){
-    no_ocorrencia_t *atual = *lista
-    no_ocorrencia_t *anterio = NULL;
+/* Remove TODAS as ocorrencias ligadas a uma viatura */
+void excluir_ocorrencia_viatura_codigo(uint8_t codigo, controle_lista_ocorrencia_t *lista){
+    no_ocorrencia_t *atual = lista->primeiro;
+    no_ocorrencia_t *anterior = NULL;
 
-    While(atual != NULL && atual->ocorrencia.codigo_da_viatura != codigo){
-        anterio = atual;
-        atual=atual->prox;
-    }
+    while(atual != NULL){
+        if(atual->ocorrencia.codigo_da_viatura == codigo){
+            no_ocorrencia_t *remover = atual;
 
-    if(atual->ocorrencia.codigo_da_viatura == codigo && anterio==NULL){
-        *lista=atual->prox;
-    }else{
-        if(atual->ocorrencia.codigo==codigo){
-            anterio->prox==atual->prox;
-        }
-    }
-
-    free(atual);    
-}
-
-void excluir_viatura(uint8_t id,no_viatura_t *lista, no_ocorrencia_t *lista_ocorrecia){
-    no_viatura_t *atual = *lista
-    no_viatura_t *anterio = NULL;
-
-    While(atual != NULL && atual->viatura.id != id){
-        anterio = atual;
-        atual=atual->prox;
-    }
-
-    if(atual->viatura.id == id && anterio==NULL){
-        *lista=atual->prox;
-    }else{
-        if(atual->viatura.id==id){
-            anterio->prox==atual->prox;
-        }
-    }
-
-    excluir_ocorrencia_viatura_codigo(id,lista,lista_ocorrecia)
-
-    free(atual);
-}
-
-void excluir_ocorrencia(uint8_t id,no_ocorrencia_t *lista){
-    no_ocorrencia_t *atual = *lista
-    no_ocorrencia_t *anterio = NULL;
-
-    While(atual != NULL && atual->ocorrencia.id != id){
-        anterio = atual;
-        atual=atual->prox;
-    }
-
-    if(atual->ocorrencia.id == id && anterio==NULL){
-        *lista=atual->prox;
-    }else{
-        if(atual->ocorrencia.id==id){
-            anterio->prox==atual->prox;
-        }
-    }
-
-    free(atual);
-}
-
-//atender
-    void atender_ocorrencia_pendente(uint8_t id,no_ocorrencia_t *lista, no_viatura_t *lista_viatura){
-        uint8_t v_id;
-        printf("Qual o codigo da viatura que vai atenser: ");
-        scanf("%hhu",&v_id);
-
-        for(lista;lista !=NULL;lista=lista->prox){
-            if (lista->ocorrencia.id==id){
-                for (lista_viatura;lista_viatura != NULL;lista_viatura=lista_viatura->prox){
-                    if(lista_viatura->viatura.id==v_id){
-                        if (lista_viatura.status_da_ocorrencia==1){
-                            lista->ocorrencia.codigo_da_viatura=v.id;
-                            printf("Viatura %hhu foi atrelada a ocorrencia %hhu.\n",v_id,id);
-                        }else{
-                            printf("A viatura esta iniativa");
-                        }
-                    }else{
-                        printf("Não existe viatura com esse codigo");
-                    }
-                }    
+            if(anterior == NULL){
+                lista->primeiro = atual->prox;
             }else{
-                printf("Não exite ocorrencia com esse codigo");
+                anterior->prox = atual->prox;
             }
+
+            if(remover == lista->ultimo){
+                lista->ultimo = anterior;
+            }
+
+            atual = atual->prox;
+            free(remover);
+        }else{
+            anterior = atual;
+            atual = atual->prox;
         }
     }
+}
+
+/* Remove a viatura e as ocorrencias ligadas a ela */
+void excluir_viatura(uint8_t id, controle_lista_viatura_t *lista, controle_lista_ocorrencia_t *lista_ocorrencia){
+    no_viatura_t *atual = lista->primeiro;
+    no_viatura_t *anterior = NULL;
+
+    while(atual != NULL && atual->viatura.id != id){
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    if(atual == NULL){
+        printf("Nao existe viatura com esse codigo.\n");
+        return;
+    }
+
+    if(anterior == NULL){
+        lista->primeiro = atual->prox;
+    }else{
+        anterior->prox = atual->prox;
+    }
+
+    if(atual == lista->ultimo){
+        lista->ultimo = anterior;
+    }
+
+    free(atual);
+
+    excluir_ocorrencia_viatura_codigo(id, lista_ocorrencia);
+    printf("Viatura %hhu excluida.\n", id);
+}
+
+void excluir_ocorrencia(uint8_t id, controle_lista_ocorrencia_t *lista){
+    no_ocorrencia_t *atual = lista->primeiro;
+    no_ocorrencia_t *anterior = NULL;
+
+    while(atual != NULL && atual->ocorrencia.id != id){
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    if(atual == NULL){
+        printf("Nao existe ocorrencia com esse codigo.\n");
+        return;
+    }
+
+    if(anterior == NULL){
+        lista->primeiro = atual->prox;
+    }else{
+        anterior->prox = atual->prox;
+    }
+
+    if(atual == lista->ultimo){
+        lista->ultimo = anterior;
+    }
+
+    free(atual);
+    printf("Ocorrencia %hhu excluida.\n", id);
+}
+
+void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_t *lista_viatura){
+    uint8_t v_id;
+    no_ocorrencia_t *oc = lista;
+    no_viatura_t *vt = lista_viatura;
+
+    while(oc != NULL && oc->ocorrencia.id != id){
+        oc = oc->prox;
+    }
+
+    if(oc == NULL){
+        printf("Nao existe ocorrencia com esse codigo.\n");
+        return;
+    }
+
+    printf("Qual o codigo da viatura que vai atender: ");
+    scanf("%hhu", &v_id);
+    getchar();
+
+    while(vt != NULL && vt->viatura.id != v_id){
+        vt = vt->prox;
+    }
+
+    if(vt == NULL){
+        printf("Nao existe viatura com esse codigo.\n");
+        return;
+    }
+
+    if(oc->ocorrencia.status_da_ocorrencia == 1){
+        oc->ocorrencia.codigo_da_viatura = v_id;
+        printf("Viatura %hhu foi atrelada a ocorrencia %hhu.\n", v_id, id);
+    }else{
+        printf("Essa ocorrencia nao esta pendente.\n");
+    }
+}

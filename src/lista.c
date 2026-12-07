@@ -1,4 +1,5 @@
 #include "../include/lista.h"
+#include "../include/utils.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -22,14 +23,15 @@
             printf("+----------------------------------------+\n\n");
 
             printf("Código da viatura------------------------: %hhu\n",qtd_v+1);
-            v_id=qtd_v+1;
+            v.id=qtd_v+1;
 
+            int bo;
             printf("Tipo Carro(0) ou Moto(1)-----------------: ");
-            scanf("%i",&v.tipo);
-            if(v.tipo=>1 ){
-                v.tipo=true;
-            }else if(v.tipo=<0){
-                v.tipo=false;
+            scanf("%i",&bo);
+            if(bo>=1){
+                v.tipo=1;
+            }else if(bo<=0){
+                v.tipo=0;
             }
             getchar();
 
@@ -63,7 +65,7 @@
             printf("+----------------------------------------+\n\n");
 
             printf("Código da Ocorrência---------------------: %hhu\n",qtd_o+1);
-            o_id=o_id+1;
+            o.id=qtd_o+1;
 
             printf("Tipo-------------------------------------: ");
             fgets(o.tipo,T_STR,stdin);
@@ -93,7 +95,7 @@
         novo_no= malloc(sizeof(no_viatura_t));
 
         novo_no->viatura = viatura;
-        novo_no->ultimo  = NULL;
+        novo_no->prox  = NULL;
 
         return novo_no;
     }
@@ -103,7 +105,7 @@
         novo_no= malloc(sizeof(no_ocorrencia_t));
 
         novo_no->ocorrencia = ocorrencia;
-        novo_no->ultimo     = NULL;
+        novo_no->prox     = NULL;
 
         return novo_no;
     }

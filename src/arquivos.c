@@ -1,10 +1,12 @@
+#include "../include/arquivos.h"
 #include "../include/tipos.h"
 #include "../include/lista.h"
 #include "../include/relatorios.h"
+#include "../include/conf.h"
 
 
 //salvar
-    void salvar_dados_viaturas(no_viatura_t *viatura){
+    void salvar_dados_viatura(no_viatura_t *viatura){
         
         FILE *fp=NULL;
 
@@ -12,8 +14,8 @@
 
         if(!fp) return;
 
-        While(viatura){
-            fwrite(&peixe->peixe, sizeof(viatura_t),1,fp);
+        while(viatura){
+            fwrite(&viatura->viatura, sizeof(viatura_t),1,fp);
             viatura=viatura->prox;
         }
 
@@ -21,7 +23,7 @@
 
     }
 
-    void salvar_dados_ocorrencias(no_ocorrencia_t *ocorrencia){
+    void salvar_dados_ocorrencia(no_ocorrencia_t *ocorrencia){
 
         FILE *fp=NULL;
 
@@ -29,8 +31,8 @@
 
         if(!fp) return;
 
-        While(ocorrencia){
-            fwrite(&peixe->peixe, sizeof(ocorrencia_t),1,fp);
+        while(ocorrencia){
+            fwrite(&ocorrencia->ocorrencia, sizeof(ocorrencia_t),1,fp);
             ocorrencia=ocorrencia->prox;
         }
 
@@ -38,7 +40,7 @@
     }
 
 //ler
-    void ler_dados_viaturas(controle_lista_viatura_t *controle){
+    void ler_dados_viatura(controle_lista_viatura_t *controle){
         FILE *fp=NULL;
 
         fp=fopen(ARQ_VIATURA, "rb");
@@ -51,29 +53,29 @@
         while(!feof(fp)){
             fread(&novo_viatura,sizeof(viatura_t),1,fp);
             if (!feof(fp)){
-                novo_no_viatura=criar_novo_no_viatura(novo_peixe);
-                incerir_no_lista_viatura(controle,novo_no_viatura);
+                novo_no_viatura=criar_novo_no_viatura(novo_viatura);
+                inserir_no_lista_viatura(controle,novo_no_viatura);
             }
         }
 
         fclose(fp);
     }
 
-    void ler_dados_ocorrencias(controle_lista_ocorrencia_t *controle){
+    void ler_dados_ocorrencia(controle_lista_ocorrencia_t *controle){
         FILE *fp=NULL;
 
         fp=fopen(ARQ_OCORRENCIA, "rb");
 
         if (!fp)return;
 
-        ocorrencias_t novo_ocorrencias;
-        no_ocorrencias_t *novo_no_ocorrencias;
+        ocorrencia_t novo_ocorrencia;
+        no_ocorrencia_t *novo_no_ocorrencia;
 
         while(!feof(fp)){
-            fread(&novo_ocorrencias,sizeof(ocorrencias_t),1,fp);
+            fread(&novo_ocorrencia,sizeof(ocorrencia_t),1,fp);
             if (!feof(fp)){
-                novo_no_ocorrencias=criar_novo_no_ocorrencias(novo_peixe);
-                incerir_no_lista_ocorrencias(controle,novo_no_ocorrencias);
+                novo_no_ocorrencia=criar_novo_no_ocorrencia(novo_ocorrencia);
+                inserir_no_lista_ocorrencia(controle,novo_no_ocorrencia);
             }
         }
 
@@ -81,7 +83,7 @@
     }
 
 //exportar
-    void exportar_dados_viaturas_csv(no_viatura_t *lista){
+    void exportar_dados_viatura_csv(no_viatura_t *lista){
         FILE *fp=NULL;
 
         fp=fopen(VIATURA_TXT, "w");
@@ -92,7 +94,7 @@
 
         while(lista){
             fprintf(fp, "%hhu;",lista->viatura.id);
-            fprintf(fp, if(1){"CARRO"}else{"MOTO"},lista->viatura.tipo);
+            fprintf(fp, "%s",lista->viatura.tipo ? "CARRO": "MOTO");
             fprintf(fp, "%s;",lista->viatura.fabricante);
             fprintf(fp, "%s;",lista->viatura.modelo);
             fprintf(fp, "%i;",lista->viatura.ano_fabricacao);
@@ -103,7 +105,7 @@
         fclose(fp);    
     }
 
-    void exportar_dados_viaturas_txt(no_viatura_t *lista){
+    void exportar_dados_viatura_txt(no_viatura_t *lista){
         FILE *fp=NULL;
 
         fp=fopen(VIATURA_TXT, "w");
@@ -118,15 +120,15 @@
         fclose(fp);
     }
 
-    void exportar_dados_viaturas_html(no_ocorrencia_t *lista){
+    void exportar_dados_viatura_html(no_viatura_t *lista){
 
-         FILE *fp=NULL;
+        FILE *fp=NULL;
 
         fp=fopen(VIATURA_TXT, "w");
 
         if(!fp) return;
 
-            printf(fp, "<html>\n");
+        fprintf(fp, "<html>\n");
         fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
         fprintf(fp, "<body>\n");
         fprintf(fp, "<table border=\"1\">\n");
@@ -134,9 +136,12 @@
         fprintf(fp, "<thead>\n");
         fprintf(fp, "<tr>");
         fprintf(fp, "<th>ID</th>");
-        fprintf(fp, "<th>Espécie</th>");
-        fprintf(fp, "<th>Estoque</th>");
-        fprintf(fp, "<th>Valor Unitário</th>");
+        fprintf(fp, "<th>TIPOh>");
+        fprintf(fp, "<th>FABRICANTE</th>");
+        fprintf(fp, "<th>MODELO</th>");
+        fprintf(fp, "<th>ANO_FABRICALÇãO</th>");
+        fprintf(fp, "<th>VALOR AQUISIÇãO</th>");
+        fprintf(fp, "<th>SITUAÇO</th>");
         fprintf(fp, "</tr>\n");
         fprintf(fp, "</thead>\n");
 
@@ -144,12 +149,15 @@
 
         while (lista) {
 
-           fprintf(fp, "<tr>");
+            fprintf(fp, "<tr>");
 
-            fprintf(fp, "<td>%hhu</td>", lista->peixe.id);
-            fprintf(fp, "<td>%s</td>", lista->peixe.especie);
-            fprintf(fp, "<td>%.2f</td>", lista->peixe.qtd_estoque);
-            fprintf(fp, "<td>%.2f</td>", lista->peixe.vlr_unitario);
+            fprintf(fp, "<td>%hhu</td>;",lista->viatura.id);
+            fprintf(fp, "<td>%s</td>;",lista->viatura.tipo ? "CARRO":"MOTO");
+            fprintf(fp, "<td>%s</td>;",lista->viatura.fabricante);
+            fprintf(fp, "<td>%s</td>;",lista->viatura.modelo);
+            fprintf(fp, "<td>%i</td>;",lista->viatura.ano_fabricacao);
+            fprintf(fp, "<td>%.2f</td>;",lista->viatura.valor_aquisicao);
+            fprintf(fp, "<td>%i</td>;",lista->viatura.situacao);
 
             fprintf(fp, "</tr>\n");
 
@@ -165,8 +173,87 @@
 
     }
 
-    void exportar_dados_ocorrencia_csv(no_viatura_t *lista){}
+    void exportar_dados_ocorrencia_csv(no_ocorrencia_t *lista){
+        FILE *fp=NULL;
 
-    void exportar_dados_ocorrencia_txt(no_viatura_t *lista){}
+        fp=fopen(OCORRENCIA_TXT, "w");
 
-    void exportar_dados_ocorrencia_html(no_ocorrencia_t *lista){}
+        if(!fp) return;
+
+        fprintf(fp, "ID ocorrencia; Tipo; Data; Nome do relator; Status da Ocorrencia; Codigo da Vitura\n");
+
+        while(lista){
+            fprintf(fp, "%hhu;",lista->ocorrencia.id);
+            fprintf(fp, "%s",lista->ocorrencia.tipo);
+            fprintf(fp, "%hhu/%hhu/%hhu;",lista->ocorrencia.data_ocorrencia.dia,lista->ocorrencia.data_ocorrencia.mes,lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;",lista->ocorrencia.nome_do_relator);
+            fprintf(fp, "%i;",lista->ocorrencia.status_da_ocorrencia);
+            fprintf(fp, "%hhu;",lista->ocorrencia.codigo_da_viatura);
+        }
+
+        fclose(fp);
+    }
+
+    void exportar_dados_ocorrencia_txt(no_ocorrencia_t *lista){
+        FILE *fp=NULL;
+
+        fp=fopen(OCORRENCIA_TXT, "w");
+
+        if(!fp) return;
+
+        while(lista){
+            mostrar_dados_ocorrencia(lista->ocorrencia, fp);
+            lista=lista->prox;
+        }
+
+        fclose(fp);
+    }
+
+    void exportar_dados_ocorrencia_html(no_ocorrencia_t *lista){
+        FILE *fp=NULL;
+
+        fp=fopen(OCORRENCIA_TXT, "w");
+
+        if(!fp) return;
+
+        fprintf(fp, "<html>\n");
+        fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
+        fprintf(fp, "<body>\n");
+        fprintf(fp, "<table border=\"1\">\n");
+
+        fprintf(fp, "<thead>\n");
+        fprintf(fp, "<tr>");
+        fprintf(fp, "<th>ID</th>");
+        fprintf(fp, "<th>TIPO</th>");
+        fprintf(fp, "<th>DATA</th>");
+        fprintf(fp, "<th>NOME DO RELATOR</th>");
+        fprintf(fp, "<th>STATUS DA OCORRENCIA</th>");
+        fprintf(fp, "<th>CODIGO DA VIATURA</th>");
+        fprintf(fp, "</tr>\n");
+        fprintf(fp, "</thead>\n");
+
+        fprintf(fp, "<tbody>\n");
+
+        while (lista) {
+
+            fprintf(fp, "<tr>");
+
+            fprintf(fp, "<td>%hhu</td>;",lista->ocorrencia.id);
+            fprintf(fp, "<td>%s</td>",lista->ocorrencia.tipo);
+            fprintf(fp, "<td>%hhu/%hhu/%hhu</td>;",lista->ocorrencia.data_ocorrencia.dia,lista->ocorrencia.data_ocorrencia.mes,lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "<td>%s</td>;",lista->ocorrencia.nome_do_relator);
+            fprintf(fp, "<td>%i</td>;",lista->ocorrencia.status_da_ocorrencia);
+            fprintf(fp, "<td>%hhu</td>;",lista->ocorrencia.codigo_da_viatura);
+
+            fprintf(fp, "</tr>\n");
+
+            lista = lista->prox;
+        }
+
+        fprintf(fp, "</tbody>\n");
+        fprintf(fp, "</table>\n");
+        fprintf(fp, "</body>\n");
+        fprintf(fp, "</html>\n");
+
+        fclose(fp);
+    }

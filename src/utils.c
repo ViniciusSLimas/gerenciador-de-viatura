@@ -2,13 +2,14 @@
 #include  <stdlib.h>
 #include  <string.h>
 #include  <stdio.h>
+#include  <ctype.h>
 
 void limpar_tela(){
     system("clear");
 }
 
 int comparar_data(data_t d1,data_t d2){
-            if(d2.ano==d.ano && d2.mes==d1.mes && d2.dia==d1.dia){
+            if(d2.ano==d1.ano && d2.mes==d1.mes && d2.dia==d1.dia){
                 return 0;
             }
             if((d1.ano - d2.ano)<0 ){
@@ -60,9 +61,9 @@ data_t formatar_data(data_t d){
                 printf("Lembre-se de colocar um dia entre 1 e %d, para o mês %i\n", dias_validos, d.mes);
                 printf("e um mês entre 1 e 12.\n");
                 printf("Use o formato DD/MM/AAAA.\n\n");
-                printf("Data invalidas: %i/%i/%i\n",d.dia,d.mes,d.ano);
+                printf("Data invalidas: %hhu/%hhu/%hhu\n",d.dia,d.mes,d.ano);
                 printf("Digite a nova data: ");
-                scanf("%i/%i/%i",&d.dia,&d.mes,&d.ano);
+                scanf("%hhu/%hhu/%hhu",&d.dia,&d.mes,&d.ano);
                 getchar();
         }
     }while(valido!=1);
@@ -76,4 +77,9 @@ void formatar_string(string str){
             str[i]='\0';
         }
     }
+}
+
+void mostrar_mensagem(char *mensagem){
+    printf("\n*** %s ***\n",mensagem);
+    getchar();
 }
