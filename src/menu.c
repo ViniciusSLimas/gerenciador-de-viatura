@@ -11,7 +11,8 @@ int menu(){
     printf("|   [1]  Gerenciar Viaturas              |\n");
     printf("|   [2]  Gerenciar Ocorrências           |\n");
     printf("|   [3]  Atender Ocorrências             |\n");
-    printf("|   [0]  Sair                            |\n");            printf("|                                        |\n");
+    printf("|   [0]  Sair                            |\n");            
+    printf("|                                        |\n");
     printf("+----------------------------------------+\n");
     printf("Digite uma opção: ");
     scanf("%i", &opc);

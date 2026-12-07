@@ -13,7 +13,7 @@
     }
 
 //criar dados
-    viatura_t criar_novo_viatura(){
+    viatura_t criar_novo_viatura(uint8_t qtd_v){
         viatura_t v;
 
             printf("\n");
@@ -21,22 +21,23 @@
             printf("|            NOVA VIATURA                |\n");
             printf("+----------------------------------------+\n\n");
 
-            printf("Código da viatura-----------------------------: %i\n",v.id);
+            printf("Código da viatura------------------------: %hhu\n",qtd_v+1);
+            v_id=qtd_v+1;
 
-            printf("Tipo Carro(0) ou Moto(1)----------------------: ");
+            printf("Tipo Carro(0) ou Moto(1)-----------------: ");
             scanf("%i",&v.tipo);
-            if(v.tipo>1 ){
-                v.tipo=1;
-            }else if(v.tipo<0){
-                v.tipo=0;
+            if(v.tipo=>1 ){
+                v.tipo=true;
+            }else if(v.tipo=<0){
+                v.tipo=false;
             }
             getchar();
 
-            printf("Fabricante----------------: ");
+            printf("Fabricante-------------------------------: ");
             fgets(v.fabricante,T_STR,stdin);
             formatar_string(v.fabricante);
 
-            printf("Ano de Fabricação-----------------------------: ");
+            printf("Ano de Fabricação------------------------: ");
             scanf("%i",&v.ano_fabricacao);
             getchar();
 
@@ -44,40 +45,41 @@
             fgets(v.modelo,T_STR,stdin);
             formatar_string(v.modelo);
 
-            printf("Valor de Aquisição----------------------------: ");
+            printf("Valor de Aquisição-----------------------: ");
             scanf("%f",&v.valor_aquisicao);
             getchar();
 
-            printf("Situação--------------------------------------: ativo");
-            v.situacao = 1;
+            printf("Situação---------------------------------: ativo");
+            v.situacao = true;
 
             return v;
     }
 
-    ocorrencia_t criar_novo_ocorrencia(){
+    ocorrencia_t criar_novo_ocorrencia(uint8_t qtd_o){
         ocorrencia_t o;
             printf("\n");
             printf("+----------------------------------------+\n");
             printf("|          NOVA OCORRÊNCIA               |\n");
             printf("+----------------------------------------+\n\n");
 
-            printf("Código da Ocorrência---------: %i\n",v.id);
+            printf("Código da Ocorrência---------------------: %hhu\n",qtd_o+1);
+            o_id=o_id+1;
 
-            printf("Tipo-------------------------: ");
+            printf("Tipo-------------------------------------: ");
             fgets(o.tipo,T_STR,stdin);
             formatar_string(o.tipo);
             
-            printf("Nome do Relator--------------: ");
+            printf("Nome do Relator--------------------------: ");
             fgets(o.nome_do_relator,T_STR,stdin);
             formatar_string(o.nome_do_relator);
 
-            printf("Status-----------------------: Pendente\n");
-            o.status_da_ocorrencia = 0;
+            printf("Status-----------------------------------: Pendente\n");
+            o.status_da_ocorrencia = false;
 
-            printf("Viatura----------------------: Não possui viatura atrelada\n");
+            printf("Viatura----------------------------------: Não possui viatura atrelada\n");
 
-            printf("Data (DD/MM/AAAA)------------: ");
-            scanf("%i/%i/%i",&o.data_ocorrencia.dia, &o.data_ocorrencia.mes, &o.data_ocorrencia.ano);
+            printf("Data (DD/MM/AAAA)------------------------: ");
+            scanf("%hhu/%hhu/%hhu",&o.data_ocorrencia.dia, &o.data_ocorrencia.mes, &o.data_ocorrencia.ano);
             getchar();
             o.data_ocorrencia = formatar_data(o.data_ocorrencia);
 
@@ -106,8 +108,8 @@
         return novo_no;
     }
 
-//incerir na lista
-    void incerir_no_lista_viatura(controle_lista_viatura_t *controle, no_viatura_t *no_viatura){
+//inserir na lista
+    void inserir_no_lista_viatura(controle_lista_viatura_t *controle, no_viatura_t *no_viatura){
         if (!controle->primeiro && !controle->ultimo){
             controle->primeiro = controle->ultimo = no_viatura;
         }else{
@@ -115,7 +117,7 @@
             controle->ultimo = no_viatura;
         }
     }
-    void incerir_no_lista_ocorrencia(controle_lista_ocorrencia_t *controle, no_ocorrencia_t *no_ocorrencia){
+    void inserir_no_lista_ocorrencia(controle_lista_ocorrencia_t *controle, no_ocorrencia_t *no_ocorrencia){
         if (!controle->primeiro && !controle->ultimo){
             controle->primeiro = controle->ultimo = no_ocorrencia;
         }else{

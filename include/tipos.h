@@ -1,26 +1,29 @@
 #ifndef TIPO_H
 #define TIPO_H
 
+#include <stdbool.h>
+#include <stdint.h>
+
 #define T_STR 100
 
 typedef char string[T_STR];
 
 //data
      struct data{
-        int dia;
-        int mes;
-        int ano;
-    };
+        uint8_t dia;
+        uint8_t mes;
+        uint8_t ano;
+    }data_t;
 
 //viatura
     struct viatura {
-        int id;
-        int tipo;
+        uint8_t id;
+        bool tipo;
         string fabricante;
         string modelo;
         int ano_fabricacao;
         float valor_aquisicao;
-        int situacao;
+        bool situacao;
     } viatura_t;
 
     struct no_viatura{
@@ -35,12 +38,12 @@ typedef char string[T_STR];
 
 //ocorrencia
     struct ocorrencia {
-        int codigo_da_ocorrencia;
+        uint8_t id;
         string tipo;
         struct data data_ocorrencia;
         string nome_do_relator;
-        int status_da_ocorrencia;
-        u_int codigo_da_viatura;
+        bool status_da_ocorrencia;
+        uint8_t codigo_da_viatura;
     } ocorrencia_t;
 
     struct no_ocorrencia {
