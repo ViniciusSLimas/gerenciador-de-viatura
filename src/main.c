@@ -30,6 +30,17 @@ int main(){
     ler_dados_viatura(&lista_viatura);
     ler_dados_ocorrencia(&lista_ocorrencia);
 
+    if(lista_viatura.ultimo != NULL){
+        qtd_v=lista_viatura.ultimo->viatura.id;
+    }else{
+        qtd_v=0;
+    }
+
+    if(lista_ocorrencia.ultimo != NULL){
+        qtd_o=lista_ocorrencia.ultimo->ocorrencia.id;
+    }else{
+        qtd_o=0;
+    }
     do{
         limpar_tela();
         opc_principal=menu();
@@ -41,12 +52,13 @@ int main(){
                     limpar_tela();
                     opc_v=menu_viatura();
 
-                    switch(opc_principal){
+                    switch(opc_v){
 
                         case 1:
                             inserir_no_lista_viatura(&lista_viatura, criar_novo_no_viatura(criar_novo_viatura(qtd_v)));
                             qtd_v=qtd_v+1;
                             mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            getchar();
                         break;
                         case 2:
                             listar_viaturas(lista_viatura.primeiro);
@@ -67,8 +79,9 @@ int main(){
                         case 5:
                             printf("Qual o codigo da viatura que rera desativada:");
                             scanf("%hhu",&v_id);
+                            getchar();
                             #if LOCALIZAR_RECURSIVO==ON 
-                                viatura=localizar_viatura_id_recursiva(o_id,lista_viatura.primeiro);
+                                viatura=localizar_viatura_id_recursiva(v_id,lista_viatura.primeiro);
                                 if(!viatura){
                                     printf("A viatura de codigo %hhu não existe. \n",v_id);
                                     break;
@@ -88,8 +101,9 @@ int main(){
                         case 6:
                             printf("Qual o codigo da viatura:");
                             scanf("%hhu",&v_id);
+                            getchar();
                             #if LOCALIZAR_RECURSIVO==ON 
-                                viatura=localizar_viatura_id_recursiva(o_id,lista_viatura.primeiro);
+                                viatura=localizar_viatura_id_recursiva(v_id,lista_viatura.primeiro);
                                 if(!viatura){
                                     printf("A viatura de codigo %hhu não existe. \n",v_id);
                                     break;
@@ -109,8 +123,9 @@ int main(){
                         case 7:
                             printf("Diga o codigo viatura que sera escluida: ");
                             scanf("%hhu",&v_id);
+                            getchar();
                             excluir_viatura(v_id,&lista_viatura,&lista_ocorrencia);
-                                mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
 
                         break;
                     }
@@ -122,7 +137,7 @@ int main(){
                     limpar_tela();
                     opc_o=menu_ocorrencia();
 
-                    switch(opc_principal){
+                    switch(opc_o){
 
                         case 1:
                             inserir_no_lista_ocorrencia(&lista_ocorrencia, criar_novo_no_ocorrencia(criar_novo_ocorrencia(qtd_o)));
@@ -148,6 +163,7 @@ int main(){
                         case 5:
                             printf("Qual o codigo da ocorrencia:");
                             scanf("%hhu",&o_id);
+                            getchar();
                             #if LOCALIZAR_RECURSIVO==ON 
                                 ocorrencia=localizar_ocorrencia_id_recursiva(o_id,lista_ocorrencia.primeiro);
                                 if(!ocorrencia){
@@ -170,6 +186,7 @@ int main(){
                         case 6:
                             printf("Qual o tipo de ocorrencia que esta procurando: ");
                             fgets(o_tipo,T_STR,stdin);
+                            getchar();
                             formatar_string(o_tipo);
                             listar_ocorrencia_tipo(o_tipo,lista_ocorrencia.primeiro);
                             mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
@@ -178,6 +195,7 @@ int main(){
                         case 7:
                             printf("qual o codigo da ocorrencia que quer excluir: ");
                             scanf("%hhu",&o_id);
+                            getchar();
                             excluir_ocorrencia(o_id,&lista_ocorrencia);
                             mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
 
@@ -191,11 +209,12 @@ int main(){
                     limpar_tela();
                     opc_a=menu_atender();
 
-                    switch(opc_principal){
+                    switch(opc_a){
 
                         case 1:
                             printf("Qual o codigo ocorrencia que vai ser atendida: ");
                             scanf("%hhu",&o_id);
+                            getchar();
                             atender_ocorrencia_pendente(o_id,lista_ocorrencia.primeiro,lista_viatura.primeiro);
                             mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
                         
@@ -203,6 +222,7 @@ int main(){
                         case 2:
                             printf("Digite o codigo da viatura que esta procurando: ");
                             scanf("%hhu",&v_id);
+                            getchar();
                             listar_ocorrencia_viatura(v_id,lista_ocorrencia.primeiro);
                             mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
 
@@ -230,7 +250,7 @@ int main(){
                                 getchar();
                                 d_2=formatar_data(d_2);
 
-                                if(comparar_data(d_1,d_2)<=0){
+                                if(comparar_data(d_1,d_2)>=0){
                                     if(comparar_data(d_1,d_2)==0){
                                         printf("O que foi descrito é uma data específica (pois os dois são iguais) é isso que quer? Sim(1) ou Não(0) :");
                                         scanf("%i",&certo);

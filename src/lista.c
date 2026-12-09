@@ -79,6 +79,7 @@
             o.status_da_ocorrencia = false;
 
             printf("Viatura----------------------------------: Não possui viatura atrelada\n");
+            o.codigo_da_viatura=0;
 
             printf("Data (DD/MM/AAAA)------------------------: ");
             scanf("%hhu/%hhu/%hhu",&o.data_ocorrencia.dia, &o.data_ocorrencia.mes, &o.data_ocorrencia.ano);

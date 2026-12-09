@@ -5,6 +5,11 @@
 #include "../include/conf.h"
 
 
+/* tipo: 0 = CARRO, 1 = MOTO | situacao: 1 = ATIVO | status: 0 = Pendente, 1 = Atendida */
+static const char *texto_tipo(bool tipo){ return tipo ? "MOTO" : "CARRO"; }
+static const char *texto_situacao(bool s){ return s ? "ATIVO" : "INATIVO"; }
+static const char *texto_status(bool s){ return s ? "Atendida" : "Pendente"; }
+
 //salvar
     void salvar_dados_viatura(no_viatura_t *viatura){
         
@@ -83,82 +88,88 @@
     }
 
 //exportar
+    //---------------- VIATURA ----------------
     void exportar_dados_viatura_csv(no_viatura_t *lista){
-        FILE *fp=NULL;
+        FILE *fp = fopen(VIATURA_CSV, "w");
 
-        fp=fopen(VIATURA_TXT, "w");
-
-        if(!fp) return;
-
-        fprintf(fp, "ID viatura; Tipo; Fabriante; Modelo; Ano Fabriante; Valor Aquisição; Sistução\n");
-
-        while(lista){
-            fprintf(fp, "%hhu;",lista->viatura.id);
-            fprintf(fp, "%s",lista->viatura.tipo ? "CARRO": "MOTO");
-            fprintf(fp, "%s;",lista->viatura.fabricante);
-            fprintf(fp, "%s;",lista->viatura.modelo);
-            fprintf(fp, "%i;",lista->viatura.ano_fabricacao);
-            fprintf(fp, "%.2f;",lista->viatura.valor_aquisicao);
-            fprintf(fp, "%i;",lista->viatura.situacao);
+        if(!fp){
+            printf("Nao foi possivel criar o arquivo %s\n", VIATURA_CSV);
+            return;
         }
 
-        fclose(fp);    
-    }
-
-    void exportar_dados_viatura_txt(no_viatura_t *lista){
-        FILE *fp=NULL;
-
-        fp=fopen(VIATURA_TXT, "w");
-
-        if(!fp) return;
+        fprintf(fp, "ID viatura;Tipo;Fabricante;Modelo;Ano de fabricação;Valor de aquisição;Situação\n");
 
         while(lista){
-            mostrar_dados_viatura(lista->viatura, fp);
-            lista=lista->prox;
+            fprintf(fp, "%hhu;", lista->viatura.id);
+            fprintf(fp, "%s;",   texto_tipo(lista->viatura.tipo));
+            fprintf(fp, "%s;",   lista->viatura.fabricante);
+            fprintf(fp, "%s;",   lista->viatura.modelo);
+            fprintf(fp, "%i;",   lista->viatura.ano_fabricacao);
+            fprintf(fp, "%.2f;", lista->viatura.valor_aquisicao);
+            fprintf(fp, "%s\n",  texto_situacao(lista->viatura.situacao));
+
+            lista = lista->prox;   /* faltava avançar: laço infinito */
         }
 
         fclose(fp);
+
+        printf("Aquivo criado, esta na pasta relatorio");
+    }
+
+    void exportar_dados_viatura_txt(no_viatura_t *lista){
+        FILE *fp = fopen(VIATURA_TXT, "w");
+
+        if(!fp){
+            printf("Nao foi possivel criar o arquivo %s\n", VIATURA_TXT);
+            return;
+        }
+
+        while(lista){
+            mostrar_dados_viatura(lista->viatura, fp);
+            lista = lista->prox;
+        }
+
+        fclose(fp);
+
+        printf("Aquivo criado, esta na pasta relatorio");
     }
 
     void exportar_dados_viatura_html(no_viatura_t *lista){
+        FILE *fp = fopen(VIATURA_HTML, "w");
 
-        FILE *fp=NULL;
-
-        fp=fopen(VIATURA_TXT, "w");
-
-        if(!fp) return;
+        if(!fp){
+            printf("Nao foi possivel criar o arquivo %s\n", VIATURA_HTML);
+            return;
+        }
 
         fprintf(fp, "<html>\n");
-        fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
+        fprintf(fp, "<head><meta charset=\"UTF-8\"><title>Viaturas</title></head>\n");
         fprintf(fp, "<body>\n");
         fprintf(fp, "<table border=\"1\">\n");
 
         fprintf(fp, "<thead>\n");
         fprintf(fp, "<tr>");
         fprintf(fp, "<th>ID</th>");
-        fprintf(fp, "<th>TIPOh>");
+        fprintf(fp, "<th>TIPO</th>");
         fprintf(fp, "<th>FABRICANTE</th>");
         fprintf(fp, "<th>MODELO</th>");
-        fprintf(fp, "<th>ANO_FABRICALÇãO</th>");
-        fprintf(fp, "<th>VALOR AQUISIÇãO</th>");
-        fprintf(fp, "<th>SITUAÇO</th>");
+        fprintf(fp, "<th>ANO DE FABRICAÇÃO</th>");
+        fprintf(fp, "<th>VALOR DE AQUISIÇÃO</th>");
+        fprintf(fp, "<th>SITUAÇÃO</th>");
         fprintf(fp, "</tr>\n");
         fprintf(fp, "</thead>\n");
 
         fprintf(fp, "<tbody>\n");
 
-        while (lista) {
-
+        while(lista){
             fprintf(fp, "<tr>");
-
-            fprintf(fp, "<td>%hhu</td>;",lista->viatura.id);
-            fprintf(fp, "<td>%s</td>;",lista->viatura.tipo ? "CARRO":"MOTO");
-            fprintf(fp, "<td>%s</td>;",lista->viatura.fabricante);
-            fprintf(fp, "<td>%s</td>;",lista->viatura.modelo);
-            fprintf(fp, "<td>%i</td>;",lista->viatura.ano_fabricacao);
-            fprintf(fp, "<td>%.2f</td>;",lista->viatura.valor_aquisicao);
-            fprintf(fp, "<td>%i</td>;",lista->viatura.situacao);
-
+            fprintf(fp, "<td>%hhu</td>",   lista->viatura.id);
+            fprintf(fp, "<td>%s</td>",     texto_tipo(lista->viatura.tipo));
+            fprintf(fp, "<td>%s</td>",     lista->viatura.fabricante);
+            fprintf(fp, "<td>%s</td>",     lista->viatura.modelo);
+            fprintf(fp, "<td>%i</td>",     lista->viatura.ano_fabricacao);
+            fprintf(fp, "<td>%.2f</td>",   lista->viatura.valor_aquisicao);
+            fprintf(fp, "<td>%s</td>",     texto_situacao(lista->viatura.situacao));
             fprintf(fp, "</tr>\n");
 
             lista = lista->prox;
@@ -168,56 +179,70 @@
         fprintf(fp, "</table>\n");
         fprintf(fp, "</body>\n");
         fprintf(fp, "</html>\n");
-    
+
         fclose(fp);
 
+        printf("Aquivo criado, esta na pasta relatorio");
     }
 
+    //---------------- OCORRENCIA ----------------
     void exportar_dados_ocorrencia_csv(no_ocorrencia_t *lista){
-        FILE *fp=NULL;
+        FILE *fp = fopen(OCORRENCIA_CSV, "w");
 
-        fp=fopen(OCORRENCIA_TXT, "w");
+        if(!fp){
+            printf("Nao foi possivel criar o arquivo %s\n", OCORRENCIA_CSV);
+            return;
+        }
 
-        if(!fp) return;
-
-        fprintf(fp, "ID ocorrencia; Tipo; Data; Nome do relator; Status da Ocorrencia; Codigo da Vitura\n");
+        fprintf(fp, "ID ocorrencia;Tipo;Data;Nome do relator;Status;Código da viatura\n");
 
         while(lista){
-            fprintf(fp, "%hhu;",lista->ocorrencia.id);
-            fprintf(fp, "%s",lista->ocorrencia.tipo);
-            fprintf(fp, "%hhu/%hhu/%hhu;",lista->ocorrencia.data_ocorrencia.dia,lista->ocorrencia.data_ocorrencia.mes,lista->ocorrencia.data_ocorrencia.ano);
-            fprintf(fp, "%s;",lista->ocorrencia.nome_do_relator);
-            fprintf(fp, "%i;",lista->ocorrencia.status_da_ocorrencia);
-            fprintf(fp, "%hhu;",lista->ocorrencia.codigo_da_viatura);
+            fprintf(fp, "%hhu;", lista->ocorrencia.id);
+            fprintf(fp, "%s;",   lista->ocorrencia.tipo);
+            fprintf(fp, "%hhu/%hhu/%hhu;",
+                    lista->ocorrencia.data_ocorrencia.dia,
+                    lista->ocorrencia.data_ocorrencia.mes,
+                    lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;",   lista->ocorrencia.nome_do_relator);
+            fprintf(fp, "%s;",   texto_status(lista->ocorrencia.status_da_ocorrencia));
+            fprintf(fp, "%hhu\n", lista->ocorrencia.codigo_da_viatura);
+
+            lista = lista->prox;   /* faltava avançar: laço infinito */
         }
 
         fclose(fp);
+
+        printf("Aquivo criado, esta na pasta relatorio");
     }
 
     void exportar_dados_ocorrencia_txt(no_ocorrencia_t *lista){
-        FILE *fp=NULL;
+        FILE *fp = fopen(OCORRENCIA_TXT, "w");
 
-        fp=fopen(OCORRENCIA_TXT, "w");
-
-        if(!fp) return;
+        if(!fp){
+            printf("Nao foi possivel criar o arquivo %s\n", OCORRENCIA_TXT);
+            return;
+        }
 
         while(lista){
             mostrar_dados_ocorrencia(lista->ocorrencia, fp);
-            lista=lista->prox;
+            lista = lista->prox;
         }
 
         fclose(fp);
+
+        printf("Aquivo criado, esta na pasta relatorio");
     }
 
     void exportar_dados_ocorrencia_html(no_ocorrencia_t *lista){
-        FILE *fp=NULL;
+        FILE *fp = fopen(OCORRENCIA_HTML, "w");
 
-        fp=fopen(OCORRENCIA_TXT, "w");
-
-        if(!fp) return;
+        if(!fp){
+            printf("Nao foi possivel criar o arquivo %s\n", OCORRENCIA_HTML);
+            return;
+        }
 
         fprintf(fp, "<html>\n");
-        fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
+        fprintf(fp, "<head><meta charset=\"UTF-8\"><title>Ocorrências</title></head>\n");
         fprintf(fp, "<body>\n");
         fprintf(fp, "<table border=\"1\">\n");
 
@@ -227,24 +252,24 @@
         fprintf(fp, "<th>TIPO</th>");
         fprintf(fp, "<th>DATA</th>");
         fprintf(fp, "<th>NOME DO RELATOR</th>");
-        fprintf(fp, "<th>STATUS DA OCORRENCIA</th>");
-        fprintf(fp, "<th>CODIGO DA VIATURA</th>");
+        fprintf(fp, "<th>STATUS</th>");
+        fprintf(fp, "<th>CÓDIGO DA VIATURA</th>");
         fprintf(fp, "</tr>\n");
         fprintf(fp, "</thead>\n");
 
         fprintf(fp, "<tbody>\n");
 
-        while (lista) {
-
+        while(lista){
             fprintf(fp, "<tr>");
-
-            fprintf(fp, "<td>%hhu</td>;",lista->ocorrencia.id);
-            fprintf(fp, "<td>%s</td>",lista->ocorrencia.tipo);
-            fprintf(fp, "<td>%hhu/%hhu/%hhu</td>;",lista->ocorrencia.data_ocorrencia.dia,lista->ocorrencia.data_ocorrencia.mes,lista->ocorrencia.data_ocorrencia.ano);
-            fprintf(fp, "<td>%s</td>;",lista->ocorrencia.nome_do_relator);
-            fprintf(fp, "<td>%i</td>;",lista->ocorrencia.status_da_ocorrencia);
-            fprintf(fp, "<td>%hhu</td>;",lista->ocorrencia.codigo_da_viatura);
-
+            fprintf(fp, "<td>%hhu</td>", lista->ocorrencia.id);
+            fprintf(fp, "<td>%s</td>",   lista->ocorrencia.tipo);
+            fprintf(fp, "<td>%hhu/%hhu/%hhu</td>",
+                    lista->ocorrencia.data_ocorrencia.dia,
+                    lista->ocorrencia.data_ocorrencia.mes,
+                    lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "<td>%s</td>",   lista->ocorrencia.nome_do_relator);
+            fprintf(fp, "<td>%s</td>",   texto_status(lista->ocorrencia.status_da_ocorrencia));
+            fprintf(fp, "<td>%hhu</td>", lista->ocorrencia.codigo_da_viatura);
             fprintf(fp, "</tr>\n");
 
             lista = lista->prox;
@@ -256,4 +281,6 @@
         fprintf(fp, "</html>\n");
 
         fclose(fp);
+
+        printf("Aquivo criado, esta na pasta relatorio\n");
     }

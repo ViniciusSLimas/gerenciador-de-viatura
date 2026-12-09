@@ -95,6 +95,7 @@ void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_
     uint8_t v_id;
     no_ocorrencia_t *oc = lista;
     no_viatura_t *vt = lista_viatura;
+    int c;
 
     while(oc != NULL && oc->ocorrencia.id != id){
         oc = oc->prox;
@@ -105,9 +106,15 @@ void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_
         return;
     }
 
+    /* status 0 = pendente, 1 = atendida */
+    if(oc->ocorrencia.status_da_ocorrencia != 0){
+        printf("Essa ocorrencia ja foi atendida.\n");
+        return;
+    }
+
     printf("Qual o codigo da viatura que vai atender: ");
     scanf("%hhu", &v_id);
-    getchar();
+    while((c = getchar()) != '\n' && c != EOF);
 
     while(vt != NULL && vt->viatura.id != v_id){
         vt = vt->prox;
@@ -118,10 +125,12 @@ void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_
         return;
     }
 
-    if(oc->ocorrencia.status_da_ocorrencia == 1){
-        oc->ocorrencia.codigo_da_viatura = v_id;
-        printf("Viatura %hhu foi atrelada a ocorrencia %hhu.\n", v_id, id);
-    }else{
-        printf("Essa ocorrencia nao esta pendente.\n");
+    if(vt->viatura.situacao != 1){
+        printf("A viatura esta inativa e nao pode atender ocorrencias.\n");
+        return;
     }
+
+    oc->ocorrencia.codigo_da_viatura = v_id;
+    oc->ocorrencia.status_da_ocorrencia = 1;
+    printf("Viatura %hhu foi atrelada a ocorrencia %hhu.\n", v_id, id);
 }

@@ -62,7 +62,7 @@
 
         void listar_viaturas_modelo(string str,no_viatura_t *lista){
             for(lista;lista !=NULL;lista=lista->prox){
-                if(strcmp(str,lista->viatura.modelo)){
+                if(strcmp(str,lista->viatura.modelo)==0){
                     mostrar_dados_viatura(lista->viatura,stdout);
                 }
             }

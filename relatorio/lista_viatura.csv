@@ -1,0 +1,3 @@
+ID viatura;Tipo;Fabricante;Modelo;Ano de fabricação;Valor de aquisição;Situação
+1;CARRO;FORD;K;2000;200.00;ATIVO
+2;MOTO;YAMARA;ASDSA;2000;2000.00;ATIVO
