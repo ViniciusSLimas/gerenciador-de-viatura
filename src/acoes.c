@@ -43,7 +43,7 @@ void excluir_viatura(uint8_t id, controle_lista_viatura_t *lista, controle_lista
     }
 
     if(atual == NULL){
-        printf("Nao existe viatura com esse codigo.\n");
+        printf("Não existe viatura com esse código.\n");
         return;
     }
 
@@ -60,7 +60,7 @@ void excluir_viatura(uint8_t id, controle_lista_viatura_t *lista, controle_lista
     free(atual);
 
     excluir_ocorrencia_viatura_codigo(id, lista_ocorrencia);
-    printf("Viatura %hhu excluida.\n", id);
+    printf("Viatura %hhu excluída.\n", id);
 }
 
 void excluir_ocorrencia(uint8_t id, controle_lista_ocorrencia_t *lista){
@@ -73,7 +73,7 @@ void excluir_ocorrencia(uint8_t id, controle_lista_ocorrencia_t *lista){
     }
 
     if(atual == NULL){
-        printf("Nao existe ocorrencia com esse codigo.\n");
+        printf("Não existe ocorrência com esse código.\n");
         return;
     }
 
@@ -88,7 +88,7 @@ void excluir_ocorrencia(uint8_t id, controle_lista_ocorrencia_t *lista){
     }
 
     free(atual);
-    printf("Ocorrencia %hhu excluida.\n", id);
+    printf("Ocorrência %hhu excluída.\n", id);
 }
 
 void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_t *lista_viatura){
@@ -102,17 +102,17 @@ void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_
     }
 
     if(oc == NULL){
-        printf("Nao existe ocorrencia com esse codigo.\n");
+        printf("Nao existe ocorrncia com esse código.\n");
         return;
     }
 
     /* status 0 = pendente, 1 = atendida */
     if(oc->ocorrencia.status_da_ocorrencia != 0){
-        printf("Essa ocorrencia ja foi atendida.\n");
+        printf("Essa ocorrência já foi atendida.\n");
         return;
     }
 
-    printf("Qual o codigo da viatura que vai atender: ");
+    printf("Qual o código da viatura que vai atender: ");
     scanf("%hhu", &v_id);
     while((c = getchar()) != '\n' && c != EOF);
 
@@ -121,7 +121,7 @@ void atender_ocorrencia_pendente(uint8_t id, no_ocorrencia_t *lista, no_viatura_
     }
 
     if(vt == NULL){
-        printf("Nao existe viatura com esse codigo.\n");
+        printf("Nao existe viatura com esse código.\n");
         return;
     }
 

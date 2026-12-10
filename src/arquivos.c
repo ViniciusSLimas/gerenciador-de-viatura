@@ -97,7 +97,7 @@ static const char *texto_status(bool s){ return s ? "Atendida" : "Pendente"; }
             return;
         }
 
-        fprintf(fp, "ID viatura;Tipo;Fabricante;Modelo;Ano de fabricação;Valor de aquisição;Situação\n");
+        fprintf(fp, "ID viatura; Tipo; Fabricante; Modelo; Ano de fabricação; Valor de aquisição; Situação\n");
 
         while(lista){
             fprintf(fp, "%hhu;", lista->viatura.id);
@@ -108,7 +108,7 @@ static const char *texto_status(bool s){ return s ? "Atendida" : "Pendente"; }
             fprintf(fp, "%.2f;", lista->viatura.valor_aquisicao);
             fprintf(fp, "%s\n",  texto_situacao(lista->viatura.situacao));
 
-            lista = lista->prox;   /* faltava avançar: laço infinito */
+            lista = lista->prox;
         }
 
         fclose(fp);
@@ -207,7 +207,7 @@ static const char *texto_status(bool s){ return s ? "Atendida" : "Pendente"; }
             fprintf(fp, "%s;",   texto_status(lista->ocorrencia.status_da_ocorrencia));
             fprintf(fp, "%hhu\n", lista->ocorrencia.codigo_da_viatura);
 
-            lista = lista->prox;   /* faltava avançar: laço infinito */
+            lista = lista->prox;
         }
 
         fclose(fp);

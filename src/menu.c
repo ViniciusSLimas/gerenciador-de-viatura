@@ -59,7 +59,7 @@ int menu_ocorrencia(){
     printf("|   [4]  Listar Ocorrências Pendentes    |\n");
     printf("|   [5]  Consultar Ocorrência por Código |\n");
     printf("|   [6]  Consultar Ocorrência por Tipo   |\n");
-    printf("|   [7]  Excluir Ocorência               |\n");
+    printf("|   [7]  Excluir Ocorrência              |\n");
     printf("|   [0]  Voltar                          |\n");
     printf("|                                        |\n");
     printf("+----------------------------------------+\n");

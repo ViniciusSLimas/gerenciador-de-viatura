@@ -43,7 +43,7 @@
             scanf("%i",&v.ano_fabricacao);
             getchar();
 
-            printf("Modelo: ");
+            printf("Modelo-----------------------------------: ");
             fgets(v.modelo,T_STR,stdin);
             formatar_string(v.modelo);
 

@@ -46,7 +46,6 @@ int main(){
         opc_principal=menu();
 
         switch(opc_principal){
-
             case 1:
                 do{
                     limpar_tela();
@@ -57,75 +56,75 @@ int main(){
                         case 1:
                             inserir_no_lista_viatura(&lista_viatura, criar_novo_no_viatura(criar_novo_viatura(qtd_v)));
                             qtd_v=qtd_v+1;
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                             getchar();
                         break;
                         case 2:
                             listar_viaturas(lista_viatura.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                         break;
                         case 3:
                             listar_viaturas_ativos(lista_viatura.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                         break;
                         case 4:
                             printf("Qual o modelo que sera procurando: ");
                             fgets(v_modelo,T_STR,stdin);
                             formatar_string(v_modelo);
                             listar_viaturas_modelo(v_modelo,lista_viatura.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 5:
-                            printf("Qual o codigo da viatura que rera desativada:");
+                            printf("Qual o código da viatura que sera desativada:");
                             scanf("%hhu",&v_id);
                             getchar();
                             #if LOCALIZAR_RECURSIVO==ON 
                                 viatura=localizar_viatura_id_recursiva(v_id,lista_viatura.primeiro);
                                 if(!viatura){
-                                    printf("A viatura de codigo %hhu não existe. \n",v_id);
+                                    printf("A viatura de código %hhu não existe. \n",v_id);
                                     break;
                                 }
                             #else
                                 viatura=localizar_viatura_id(v_id,lista_viatura.primeiro);
                                 if(!viatura){
-                                    printf("A viatura de codigo %hhu não existe. \n",v_id);
+                                    printf("A viatura de código %hhu não existe. \n",v_id);
                                     break;   
                                 }
                             
                             #endif
                             viatura->viatura.situacao=0;
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 6:
-                            printf("Qual o codigo da viatura:");
+                            printf("Qual o código da viatura:");
                             scanf("%hhu",&v_id);
                             getchar();
                             #if LOCALIZAR_RECURSIVO==ON 
                                 viatura=localizar_viatura_id_recursiva(v_id,lista_viatura.primeiro);
                                 if(!viatura){
-                                    printf("A viatura de codigo %hhu não existe. \n",v_id);
+                                    printf("A viatura de código %hhu não existe. \n",v_id);
                                     break;
                                 }
                             #else
                                 viatura=localizar_viatura_id(v_id,lista_viatura.primeiro);
                                 if(!viatura){
-                                    printf("A viatura de codigo %hhu não existe. \n",v_id);
+                                    printf("A viatura de código %hhu não existe. \n",v_id);
                                     break;    
                                 }
                             
                             #endif
                             mostrar_dados_viatura(viatura->viatura,stdout);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 7:
-                            printf("Diga o codigo viatura que sera escluida: ");
+                            printf("Diga o código viatura que sera excluida: ");
                             scanf("%hhu",&v_id);
                             getchar();
                             excluir_viatura(v_id,&lista_viatura,&lista_ocorrencia);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                     }
@@ -142,44 +141,44 @@ int main(){
                         case 1:
                             inserir_no_lista_ocorrencia(&lista_ocorrencia, criar_novo_no_ocorrencia(criar_novo_ocorrencia(qtd_o)));
                             qtd_o=qtd_o+1;
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                         
                         break;
                         case 2:
                             listar_ocorrencia(lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 3:
                             listar_ocorrencia_status(1,lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 4:
                             listar_ocorrencia_status(0,lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 5:
-                            printf("Qual o codigo da ocorrencia:");
+                            printf("Qual o código da ocorrencia:");
                             scanf("%hhu",&o_id);
                             getchar();
                             #if LOCALIZAR_RECURSIVO==ON 
                                 ocorrencia=localizar_ocorrencia_id_recursiva(o_id,lista_ocorrencia.primeiro);
                                 if(!ocorrencia){
-                                    printf("A ocorrencia de codigo %hhu não existe. \n",o_id);
+                                    printf("A ocorrência de código %hhu não existe. \n",o_id);
                                     break;
                                 }
                             #else
                                 ocorrencia=localizar_ocorrencia_id(o_id,lista_ocorrencia.primeiro);
                                 if(!ocorrencia){
-                                    printf("A ocorrencia de codigo %hhu não existe. \n",o_id);
+                                    printf("A ocorrencia de código %hhu não existe. \n",o_id);
                                     break;    
                                 }
                             
                             #endif
                             mostrar_dados_ocorrencia(ocorrencia->ocorrencia,stdout);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
 
                         break;
@@ -189,15 +188,15 @@ int main(){
                             getchar();
                             formatar_string(o_tipo);
                             listar_ocorrencia_tipo(o_tipo,lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 7:
-                            printf("qual o codigo da ocorrencia que quer excluir: ");
+                            printf("qual o código da ocorrencia que quer excluir: ");
                             scanf("%hhu",&o_id);
                             getchar();
                             excluir_ocorrencia(o_id,&lista_ocorrencia);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                     }
@@ -212,19 +211,19 @@ int main(){
                     switch(opc_a){
 
                         case 1:
-                            printf("Qual o codigo ocorrencia que vai ser atendida: ");
+                            printf("Qual o código ocorrencia que vai ser atendida: ");
                             scanf("%hhu",&o_id);
                             getchar();
                             atender_ocorrencia_pendente(o_id,lista_ocorrencia.primeiro,lista_viatura.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                         
                         break;
                         case 2:
-                            printf("Digite o codigo da viatura que esta procurando: ");
+                            printf("Digite o código da viatura que esta procurando: ");
                             scanf("%hhu",&v_id);
                             getchar();
                             listar_ocorrencia_viatura(v_id,lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 3:
@@ -232,7 +231,7 @@ int main(){
                             fgets(o_tipo,T_STR,stdin);
                             formatar_string(o_tipo);
                             listar_ocorrencia_tipo(o_tipo,lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
 
                         break;
                         case 4:
@@ -268,7 +267,7 @@ int main(){
                             } while(certo != 1);
 
                             listar_ocorrencia_data(d_1,d_2,lista_ocorrencia.primeiro);
-                            mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                            mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                         break;
                     }
                 }while(opc_a !=0);
@@ -282,19 +281,19 @@ int main(){
                     case 1:
                         exportar_dados_ocorrencia_csv(lista_ocorrencia.primeiro);
                         exportar_dados_viatura_csv(lista_viatura.primeiro);
-                        mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                        mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                     break;
 
                     case 2:
                         exportar_dados_ocorrencia_html(lista_ocorrencia.primeiro);
                         exportar_dados_viatura_html(lista_viatura.primeiro);
-                        mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                        mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                     break;
 
                     case 3:
                         exportar_dados_ocorrencia_txt(lista_ocorrencia.primeiro);
                         exportar_dados_viatura_txt(lista_viatura.primeiro);
-                        mostrar_mensagem("PRECIONE ENTER PARA CONTINUAR");
+                        mostrar_mensagem("PRESSIONE ENTER PARA CONTINUAR");
                     break;
                 }
             
